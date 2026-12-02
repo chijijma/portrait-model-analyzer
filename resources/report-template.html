@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}}｜专属人像建模与上镜角度定制报告</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1f1d1a;
+      --muted: #6e675f;
+      --accent: #b86b52;
+      --accent-soft: #f6ebe6;
+      --sage: #4a6b5d;
+      --sage-soft: #eaf1ee;
+      --warn: #a65c43;
+      --warn-soft: #fbf0ec;
+      --border: #ebe5dc;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #23201d 0%, #3a322c 100%);
+      color: #faf7f2;
+      border-radius: 22px;
+      padding: 40px 36px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e0b8a6;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .hero .tagline {
+      font-size: 16px;
+      color: #e9e2d8;
+      margin: 0 0 22px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff6ee;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(31, 29, 26, 0.03);
+    }
+    .section-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    h2 {
+      margin: 0 0 18px;
+      font-size: 20px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    h3 {
+      margin: 18px 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    p { margin: 0 0 12px; }
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0;
+      font-size: 15px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .mini-card {
+      background: #fcfaf7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .mini-card.good { background: var(--sage-soft); border-color: #d6e4dd; }
+    .mini-card.warn { background: var(--warn-soft); border-color: #f0d7ce; }
+    .mini-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pill.sage { background: #dcebe4; color: var(--sage); }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .bar-label { width: 110px; color: var(--muted); flex-shrink: 0; }
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: #efeae2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c97f66, #b86b52);
+      border-radius: 999px;
+    }
+    .bar-val { width: 58px; text-align: right; font-weight: 600; font-size: 13px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f7f3ed;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+    }
+    @media (max-width: 680px) {
+      .hero { padding: 28px 22px; }
+      .card { padding: 22px 18px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .card { break-inside: avoid; box-shadow: none; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bar-fill, .mini-card, .quote-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 封面区 -->
+    <header class="hero">
+      <div class="eyebrow">PORTRAIT MODELING &amp; CAMERA ANGLE REPORT</div>
+      <h1>{{MODEL_NAME}}｜专属人像建模与上镜指南</h1>
+      <p class="tagline">{{ONE_LINE_POSITIONING}}</p>
+      <div class="badges">
+        <span class="badge">脸型：{{FACE_SHAPE}}</span>
+        <span class="badge">视觉锚点：{{VISUAL_ANCHOR}}</span>
+        <span class="badge">首选风格：{{TOP_STYLE}}</span>
+        <span class="badge">分析样本：{{SAMPLE_INFO}}</span>
+      </div>
+    </header>
+
+    <!-- 01 面部结构与三庭五眼 -->
+    <section class="card">
+      <div class="section-num">SECTION 01</div>
+      <h2>面部结构与三庭五眼解码</h2>
+      <div class="quote-box">{{FACE_SUMMARY}}</div>
+      <div class="bar-row">
+        <span class="bar-label">上庭（发际-眉心）</span>
+        <div class="bar-track"><div class="bar-fill" style="width: 34%;"></div></div>
+        <span class="bar-val">{{UPPER_RATIO}}</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">中庭（眉心-鼻底）</span>
+        <div class="bar-track"><div class="bar-fill" style="width: 33%;"></div></div>
+        <span class="bar-val">{{MID_RATIO}}</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">下庭（鼻底-下巴）</span>
+        <div class="bar-track"><div class="bar-fill" style="width: 33%;"></div></div>
+        <span class="bar-val">{{LOWER_RATIO}}</span>
+      </div>
+      <!-- 在此插入五官优势与避坑双栏卡片 -->
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="mini-card good">
+          <div class="mini-title">核心上镜王牌 <span class="pill sage">重点放大</span></div>
+          {{STRENGTHS_LIST}}
+        </div>
+        <div class="mini-card warn">
+          <div class="mini-title">镜头注意项 <span class="pill">光学规避</span></div>
+          {{CAUTIONS_LIST}}
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 黄金拍摄角度 Top 3 -->
+    <section class="card">
+      <div class="section-num">SECTION 02</div>
+      <h2>Top 3 黄金上镜角度 &amp; 避坑清单</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <div class="mini-title">🥇 第一最佳</div>
+          {{ANGLE_1}}
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">🥈 第二最佳</div>
+          {{ANGLE_2}}
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">🥉 第三最佳</div>
+          {{ANGLE_3}}
+        </div>
+      </div>
+      <h3>需要避开的拍摄角度</h3>
+      {{AVOID_ANGLES_TABLE}}
+    </section>
+
+    <!-- 03 光线、手机焦段与风格适配 -->
+    <section class="card">
+      <div class="section-num">SECTION 03</div>
+      <h2>光线密码、风格适配与妆造要点</h2>
+      {{LIGHTING_AND_STYLE_CONTENT}}
+    </section>
+
+    <!-- 04 可直接照拍的 Shot List -->
+    <section class="card">
+      <div class="section-num">SECTION 04</div>
+      <h2>专属拍摄执行清单（Shot List）</h2>
+      {{SHOT_LIST_TABLE}}
+    </section>
+
+    <footer class="footer">
+      本报告由摄影师视角 × AI 视觉建模联合校准生成 · 建议在浏览器中按 Ctrl+P 选择“另存为 PDF”保存分享
+    </footer>
+  </div>
+</body>
+</html>
